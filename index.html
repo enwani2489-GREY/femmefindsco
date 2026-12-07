@@ -1,0 +1,2198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>femme.finds.co — Curated Aesthetics, Shoppable Setups &amp; Steals</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style id="femme-finds-dynamic-style">
+    :root {
+      --bg-ivory-pink: #FDF2F4;
+      --surface-white: #FFF9FA;
+      --blush-pill: #F4E3E6;
+      --blush-kicker: #F6E4E7;
+      --rose-primary: #A95C68;
+      --rose-primary-hover: #8F4954;
+      --beige-accent: #EFE4DA;
+      --hairline-border: #EAD6DA;
+      --ink-charcoal: #221B1D;
+      --muted-taupe: #6E5D61;
+      --hero-img-height: 440px;
+      --hero-img-radius: 22px;
+      --card-img-height: 265px;
+      --card-radius: 18px;
+      --grid-min-width: 280px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-ivory-pink);
+      color: var(--ink-charcoal);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: "EB Garamond", Georgia, serif;
+    }
+
+    /* Geraldine / Calligraphic Script Brand Font */
+    .geraldine-brand {
+      font-family: "Alex Brush", "Geraldine", "Brush Script MT", cursive;
+      font-size: 2.45rem;
+      font-weight: 400;
+      color: var(--ink-charcoal);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: baseline;
+    }
+
+    .geraldine-brand .brand-dot {
+      color: var(--rose-primary);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulseHotspot {
+      0% { box-shadow: 0 0 0 0 rgba(169, 92, 104, 0.55); transform: scale(1); }
+      70% { box-shadow: 0 0 0 12px rgba(169, 92, 104, 0); transform: scale(1.08); }
+      100% { box-shadow: 0 0 0 0 rgba(169, 92, 104, 0); transform: scale(1); }
+    }
+
+    @keyframes heartPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.25); }
+      100% { transform: scale(1); }
+    }
+
+    /* Admin Mode Visual Outlines for Every Text, Icon, and Image Block */
+    body.admin-active [data-editable],
+    body.admin-active [data-editable-icon] {
+      outline: 1.5px dashed rgba(169, 92, 104, 0.65);
+      outline-offset: 4px;
+      border-radius: 6px;
+      cursor: text;
+      transition: background-color 0.2s ease, outline-color 0.2s ease;
+    }
+
+    body.admin-active [data-editable]:hover,
+    body.admin-active [data-editable]:focus,
+    body.admin-active [data-editable-icon]:hover,
+    body.admin-active [data-editable-icon]:focus {
+      background-color: rgba(244, 227, 230, 0.55);
+      outline-color: var(--rose-primary);
+    }
+
+    body.admin-active .hero-image-frame,
+    body.admin-active .card-img-wrap,
+    body.admin-active .moodboard-stage,
+    body.admin-active .vibe-banner-frame {
+      outline: 2px dashed rgba(169, 92, 104, 0.7);
+      outline-offset: 3px;
+    }
+
+    /* Secret Admin Toolbar */
+    .admin-bar {
+      background-color: var(--ink-charcoal);
+      color: var(--bg-ivory-pink);
+      padding: 0.65rem 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.84rem;
+      position: sticky;
+      top: 0;
+      z-index: 150;
+    }
+
+    .admin-bar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .btn-admin {
+      background-color: var(--rose-primary);
+      color: #FFFFFF;
+      border: none;
+      padding: 0.36rem 0.88rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.79rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .btn-admin:hover { background-color: var(--rose-primary-hover); }
+    .btn-admin.secondary { background-color: #3D3134; }
+
+    /* Header */
+    header {
+      background-color: rgba(253, 242, 244, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--hairline-border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    body.admin-active header { top: 44px; }
+
+    .nav-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.95rem 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.25rem;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      font-family: "Inter", sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--muted-taupe);
+      cursor: pointer;
+      padding: 0.25rem 0;
+      position: relative;
+      transition: color 0.2s ease;
+    }
+
+    .nav-btn:hover,
+    .nav-btn.active {
+      color: var(--ink-charcoal);
+      font-weight: 600;
+    }
+
+    .nav-btn.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -4px;
+      height: 1.5px;
+      background-color: var(--rose-primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .heart-nav-btn {
+      position: relative;
+      background: none;
+      border: none;
+      font-size: 1.35rem;
+      color: var(--ink-charcoal);
+      cursor: pointer;
+      padding: 0.25rem 0.45rem;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .heart-badge {
+      position: absolute;
+      top: -2px;
+      right: -4px;
+      background-color: var(--rose-primary);
+      color: #FFFFFF;
+      font-size: 0.68rem;
+      font-weight: 600;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Two-Page Views */
+    .page-view { display: none; animation: fadeUp 0.45s ease forwards; }
+    .page-view.active { display: block; }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 3rem 1.75rem 4.5rem;
+    }
+
+    /* Editorial Hero */
+    .editorial-hero {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 3rem;
+      align-items: center;
+      margin-bottom: 4.5rem;
+    }
+
+    @media (max-width: 860px) {
+      .editorial-hero { grid-template-columns: 1fr; gap: 2rem; }
+    }
+
+    .kicker-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background-color: var(--blush-kicker);
+      color: var(--rose-primary);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.42rem 1rem;
+      border-radius: 999px;
+      margin-bottom: 1.25rem;
+    }
+
+    .editorial-hero h1 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      color: var(--ink-charcoal);
+      margin-bottom: 1.25rem;
+    }
+
+    .editorial-hero p {
+      font-size: 1.05rem;
+      color: var(--muted-taupe);
+      max-width: 500px;
+      margin-bottom: 1.85rem;
+      line-height: 1.65;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-rose {
+      background-color: var(--rose-primary);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 999px;
+      padding: 0.82rem 1.75rem;
+      font-family: "Inter", sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: background-color 0.22s ease, transform 0.2s ease;
+    }
+
+    .btn-rose:hover { background-color: var(--rose-primary-hover); transform: translateY(-2px); }
+
+    .btn-blush {
+      background-color: var(--blush-pill);
+      color: var(--ink-charcoal);
+      border: none;
+      border-radius: 999px;
+      padding: 0.82rem 1.75rem;
+      font-family: "Inter", sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: background-color 0.22s ease, transform 0.2s ease;
+    }
+
+    .btn-blush:hover,
+    .btn-blush.active {
+      background-color: var(--rose-primary);
+      color: #FFFFFF;
+      transform: translateY(-2px);
+    }
+
+    .hero-image-frame {
+      position: relative;
+      border-radius: var(--hero-img-radius);
+      overflow: hidden;
+      height: var(--hero-img-height);
+      background-color: var(--beige-accent);
+      box-shadow: 0 20px 40px rgba(169, 92, 104, 0.12);
+    }
+
+    .hero-image-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .hero-image-frame:hover img { transform: scale(1.03); }
+
+    .floating-edit-chip {
+      position: absolute;
+      bottom: 0.85rem;
+      left: 0.85rem;
+      background-color: rgba(34, 27, 29, 0.88);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 999px;
+      padding: 0.42rem 0.9rem;
+      font-size: 0.76rem;
+      font-weight: 500;
+      cursor: pointer;
+      z-index: 15;
+    }
+
+    .floating-edit-chip:hover { background-color: var(--rose-primary); }
+
+    /* Section Headings */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .section-head h2 { font-size: 2.25rem; font-weight: 500; line-height: 1.15; }
+    .section-head p { color: var(--muted-taupe); font-size: 0.96rem; margin-top: 0.35rem; }
+
+    .section-divider {
+      border: none;
+      border-top: 1px solid var(--hairline-border);
+      margin: 4.5rem 0 3.75rem;
+    }
+
+    /* Filter Strips */
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+
+    .filter-pill {
+      background-color: var(--surface-white);
+      color: var(--ink-charcoal);
+      border: 1px solid var(--hairline-border);
+      border-radius: 999px;
+      padding: 0.48rem 1.15rem;
+      font-family: "Inter", sans-serif;
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.2s ease;
+    }
+
+    .filter-pill:hover,
+    .filter-pill.active {
+      background-color: var(--rose-primary);
+      color: #FFFFFF;
+      border-color: var(--rose-primary);
+    }
+
+    .filter-pill.beige-pill { background-color: var(--beige-accent); border-color: transparent; }
+    .filter-pill.beige-pill.active,
+    .filter-pill.beige-pill:hover { background-color: var(--rose-primary); color: #FFFFFF; }
+
+    .search-input {
+      background-color: var(--surface-white);
+      border: 1px solid var(--hairline-border);
+      border-radius: 999px;
+      padding: 0.52rem 1.1rem;
+      font-family: inherit;
+      font-size: 0.88rem;
+      min-width: 230px;
+      color: var(--ink-charcoal);
+    }
+
+    /* Vibe Showcase Banner on Page 2 */
+    .vibe-banner-frame {
+      position: relative;
+      border-radius: var(--card-radius);
+      overflow: hidden;
+      height: 280px;
+      margin-bottom: 2.25rem;
+      background-color: var(--beige-accent);
+      display: flex;
+      align-items: flex-end;
+      padding: 1.75rem;
+    }
+
+    .vibe-banner-frame img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .vibe-banner-overlay {
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 249, 250, 0.93);
+      backdrop-filter: blur(6px);
+      padding: 1.1rem 1.5rem;
+      border-radius: 14px;
+      border: 1px solid var(--hairline-border);
+      max-width: 580px;
+    }
+
+    /* Category Tiles on Shop My Vibe */
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .cat-card {
+      background-color: var(--surface-white);
+      border: 1px solid var(--hairline-border);
+      border-radius: 16px;
+      padding: 1.05rem 0.85rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .cat-card:hover,
+    .cat-card.active {
+      background-color: var(--blush-pill);
+      border-color: var(--rose-primary);
+      transform: translateY(-3px);
+    }
+
+    .cat-card h3 { font-size: 1.08rem; font-weight: 500; margin-top: 0.3rem; }
+
+    /* Product Cards */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(var(--grid-min-width), 1fr));
+      gap: 1.75rem;
+    }
+
+    .product-card {
+      background-color: var(--surface-white);
+      border: 1px solid var(--hairline-border);
+      border-radius: var(--card-radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      animation: fadeUp 0.45s ease both;
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 32px rgba(169, 92, 104, 0.11);
+    }
+
+    .card-img-wrap {
+      position: relative;
+      height: var(--card-img-height);
+      background-color: var(--beige-accent);
+      overflow: hidden;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .product-card:hover .card-img-wrap img { transform: scale(1.05); }
+
+    .card-heart {
+      position: absolute;
+      top: 0.85rem;
+      right: 0.85rem;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background-color: rgba(255, 249, 250, 0.92);
+      border: none;
+      font-size: 1.1rem;
+      color: var(--ink-charcoal);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      transition: all 0.2s ease;
+    }
+
+    .card-heart.saved {
+      background-color: var(--rose-primary);
+      color: #FFFFFF;
+      animation: heartPop 0.35s ease;
+    }
+
+    .card-body {
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-grow: 1;
+    }
+
+    .card-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.45rem;
+    }
+
+    .card-cat-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--rose-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .card-price-label { font-size: 0.92rem; font-weight: 600; color: var(--ink-charcoal); }
+    .card-title { font-size: 1.32rem; font-weight: 500; color: var(--ink-charcoal); margin-bottom: 0.45rem; line-height: 1.25; }
+    .card-desc { font-size: 0.88rem; color: var(--muted-taupe); margin-bottom: 1.15rem; line-height: 1.55; }
+
+    .card-btn-row { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+
+    .shop-btn {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      background-color: var(--blush-pill);
+      color: var(--ink-charcoal);
+      border-radius: 999px;
+      padding: 0.55rem 0.9rem;
+      font-size: 0.84rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .shop-btn:hover { background-color: var(--rose-primary); color: #FFFFFF; }
+
+    .hint-btn {
+      background-color: var(--beige-accent);
+      color: var(--ink-charcoal);
+      border: none;
+      border-radius: 999px;
+      padding: 0.55rem 0.8rem;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .hint-btn:hover { background-color: #E2D1C2; }
+
+    /* Shoppable Moodboards on Home Page */
+    .moodboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 2rem;
+    }
+
+    .moodboard-card {
+      background-color: var(--surface-white);
+      border: 1px solid var(--hairline-border);
+      border-radius: var(--card-radius);
+      overflow: hidden;
+    }
+
+    .moodboard-stage {
+      position: relative;
+      height: 360px;
+      background-color: var(--beige-accent);
+    }
+
+    .moodboard-stage img { width: 100%; height: 100%; object-fit: cover; }
+
+    .hotspot-pin {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background-color: var(--surface-white);
+      border: 2px solid var(--rose-primary);
+      color: var(--rose-primary);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: pulseHotspot 2.4s infinite;
+      z-index: 5;
+    }
+
+    .hotspot-pin.active,
+    .hotspot-pin:hover { background-color: var(--rose-primary); color: #FFFFFF; }
+
+    .pin-card-overlay {
+      position: absolute;
+      bottom: 1rem;
+      left: 1rem;
+      right: 1rem;
+      background-color: rgba(255, 249, 250, 0.96);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--hairline-border);
+      border-radius: 14px;
+      padding: 0.85rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      box-shadow: 0 10px 24px rgba(34, 27, 29, 0.12);
+    }
+
+    /* Wishlist Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 27, 29, 0.45);
+      backdrop-filter: blur(3px);
+      display: none;
+      justify-content: flex-end;
+      z-index: 220;
+    }
+
+    .drawer-backdrop.open { display: flex; }
+
+    .drawer-panel {
+      background-color: var(--bg-ivory-pink);
+      width: 100%;
+      max-width: 440px;
+      height: 100%;
+      padding: 1.75rem;
+      overflow-y: auto;
+      box-shadow: -12px 0 36px rgba(34, 27, 29, 0.16);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 27, 29, 0.45);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 250;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background-color: var(--bg-ivory-pink);
+      border: 1px solid var(--hairline-border);
+      border-radius: 20px;
+      max-width: 540px;
+      width: 100%;
+      padding: 1.85rem;
+      box-shadow: 0 24px 48px rgba(34, 27, 29, 0.18);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .form-field { margin-bottom: 0.95rem; }
+    .form-field label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 0.3rem; }
+
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      width: 100%;
+      padding: 0.6rem 0.88rem;
+      border: 1px solid var(--hairline-border);
+      border-radius: 10px;
+      background-color: var(--surface-white);
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--hairline-border);
+      padding: 2.75rem 1.75rem;
+      margin-top: 3rem;
+      background-color: var(--bg-ivory-pink);
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <!-- SECRET ADMIN TOOLBAR (Unlocked via Ctrl + Shift + E) -->
+  <div id="admin-toolbar" class="admin-bar hidden">
+    <div>
+      <strong>Editor Mode</strong> (<span id="active-admin-email"></span>) &bull; Click any text, icon, or image block to edit.
+    </div>
+    <div class="admin-bar-actions">
+      <button class="btn-admin" onclick="openHeroEditorModal()">&#9998; Hero &amp; Buttons</button>
+      <button class="btn-admin" onclick="openVibeBannerModal()">&#9998; Vibe Banner</button>
+      <button class="btn-admin" onclick="openLayoutEditorModal()">&#9881; Image Blocks &amp; Layout</button>
+      <button class="btn-admin" onclick="openAddProductModal()">+ Add Find</button>
+      <button class="btn-admin" onclick="openAddMoodboardModal()">+ Add Moodboard</button>
+      <button class="btn-admin" onclick="openManageAdminsModal()">Admins</button>
+      <button class="btn-admin" style="background:#2E6F40;" onclick="exportUpdatedHTML()">&#8595; Export Updated index.html</button>
+      <button class="btn-admin secondary" onclick="logoutAdmin()">Exit</button>
+    </div>
+  </div>
+
+  <!-- Navigation Header (Two Pages: Home & Shop My Vibe) -->
+  <header>
+    <div class="nav-wrap">
+      <a class="geraldine-brand" onclick="navigateTo('home')">
+        <span data-editable="brandPart1">femme</span><span class="brand-dot" data-editable="brandDot1">.</span><span data-editable="brandPart2">finds</span><span class="brand-dot" data-editable="brandDot2">.</span><span data-editable="brandPart3">co</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <button class="nav-btn active" data-page="home" data-editable="navPage1" onclick="navigateTo('home')">Home</button>
+        <button class="nav-btn" data-page="vibe" data-editable="navPage2" onclick="navigateTo('vibe')">Shop My Vibe</button>
+      </nav>
+      <div class="nav-actions">
+        <button class="heart-nav-btn" onclick="openWishlistDrawer()" title="Saved Wishlist">
+          <span data-editable-icon="headerHeartIcon">&#9825;</span>
+          <span class="heart-badge wishlist-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- PAGE 1: HOME -->
+  <main id="page-home" class="page-view active container">
+    <section class="editorial-hero">
+      <div>
+        <span class="kicker-pill">
+          <span data-editable-icon="heroKickerIcon">&#10024;</span>
+          <span data-editable="heroKicker" id="hero-kicker-display">Curated Aesthetics &amp; Daily Drops 2026</span>
+        </span>
+        <h1 data-editable="heroTitle" id="hero-title-display">Pretty things worth buying, curated in blush &amp; beige.</h1>
+        <p data-editable="heroSubtitle" id="hero-subtitle-display">femme.finds.co eliminates hours of endless scrolling by pairing cross-category finds by aesthetic, shade, and setup—with instant budget toggles for every price tag.</p>
+        <div class="hero-cta-row">
+          <a id="hero-primary-btn" class="btn-rose" href="#vibe" onclick="handleHeroBtnClick(event, 'primary')">
+            <span data-editable-icon="heroBtn1Icon">&#10023;</span>
+            <span data-editable="heroBtn1Label">Shop by Aesthetics</span>
+          </a>
+          <a id="hero-secondary-btn" class="btn-blush" href="#home-moodboards" onclick="handleHeroBtnClick(event, 'secondary')">
+            <span data-editable-icon="heroBtn2Icon">&#9825;</span>
+            <span data-editable="heroBtn2Label">Explore Setups</span>
+          </a>
+        </div>
+        <div class="pill-row" style="margin-bottom: 0;">
+          <button class="filter-pill beige-pill active" onclick="setHomeBudget('all', this)">
+            <span data-editable-icon="budgetIconAll">&#10022;</span>
+            <span data-editable="budgetLabelAll">All Daily Drops</span>
+          </button>
+          <button class="filter-pill beige-pill" onclick="setHomeBudget(15, this)">
+            <span data-editable="budgetLabel15">Under $15</span>
+          </button>
+          <button class="filter-pill beige-pill" onclick="setHomeBudget(25, this)">
+            <span data-editable="budgetLabel25">Under $25</span>
+          </button>
+          <button class="filter-pill beige-pill" onclick="setHomeBudget(50, this)">
+            <span data-editable="budgetLabel50">Under $50</span>
+          </button>
+        </div>
+      </div>
+      <div class="hero-image-frame">
+        <img id="hero-image-display" src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1000&q=85" alt="femme.finds.co curated aesthetic vanity and accessories" />
+        <button id="hero-img-edit-chip" class="floating-edit-chip hidden" onclick="openHeroEditorModal()">&#9998; Edit Image Block &amp; Links</button>
+      </div>
+    </section>
+
+    <div class="section-head" id="home-drops">
+      <div>
+        <h2 data-editable="discoverHeading">Trending &amp; Daily Drops</h2>
+        <p data-editable="discoverSubheading" id="home-filter-label">Click the heart to save pieces to your wishlist, or toggle a budget pill above.</p>
+      </div>
+      <input type="search" id="home-search" class="search-input" placeholder="Search mugs, clips, bags..." oninput="renderHomeGrid()" />
+    </div>
+
+    <div class="product-grid" id="home-grid"></div>
+
+    <hr class="section-divider" />
+
+    <!-- Shoppable Setups & Moodboards Section on Home -->
+    <div class="section-head" id="home-moodboards">
+      <div>
+        <h2 data-editable="moodboardsHeading">Shoppable Setups &amp; Moodboards</h2>
+        <p data-editable="moodboardsSubheading">Tap any pulsing pin on a desk, vanity, or gift bundle to inspect individual pieces or save the entire setup.</p>
+      </div>
+    </div>
+
+    <div class="moodboard-grid" id="moodboards-container"></div>
+  </main>
+
+  <!-- PAGE 2: SHOP MY VIBE -->
+  <main id="page-vibe" class="page-view container">
+    <div class="vibe-banner-frame">
+      <img id="vibe-banner-img" src="https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=1200&q=85" alt="Shop My Vibe Aesthetic Banner" />
+      <div class="vibe-banner-overlay">
+        <span class="kicker-pill" style="margin-bottom: 0.5rem;">
+          <span data-editable-icon="vibeKickerIcon">&#127800;</span>
+          <span data-editable="vibeKicker">Curated Moods, Categories &amp; Steals</span>
+        </span>
+        <h2 data-editable="vibeHeading" style="font-size: 2.1rem; font-weight: 500; line-height: 1.15;">Shop My Vibe</h2>
+        <p data-editable="vibeSubheading" style="font-size: 0.92rem; color: var(--muted-taupe); margin-top: 0.25rem;">Match pieces across aesthetic palettes, product categories, and under-$25 steals in one click.</p>
+      </div>
+      <button id="vibe-banner-edit-chip" class="floating-edit-chip hidden" onclick="openVibeBannerModal()">&#9998; Edit Vibe Image Block</button>
+    </div>
+
+    <!-- Aesthetic / Vibe Pills -->
+    <div class="pill-row" id="vibe-pills">
+      <button class="filter-pill active" data-vibe="all">
+        <span data-editable-icon="vibeIconAll">&#10024;</span>
+        <span data-editable="vibeLabelAll">All Vibes</span>
+      </button>
+      <button class="filter-pill" data-vibe="Coquette">
+        <span data-editable-icon="vibeIcon1">&#127872;</span>
+        <span data-editable="vibeLabel1">Coquette &amp; Ribbon</span>
+      </button>
+      <button class="filter-pill" data-vibe="Sage Green">
+        <span data-editable-icon="vibeIcon2">&#127807;</span>
+        <span data-editable="vibeLabel2">Sage Green</span>
+      </button>
+      <button class="filter-pill" data-vibe="Clean Girl">
+        <span data-editable-icon="vibeIcon3">&#129524;</span>
+        <span data-editable="vibeLabel3">Clean Girl</span>
+      </button>
+      <button class="filter-pill" data-vibe="Desk Setup">
+        <span data-editable-icon="vibeIcon4">&#128187;</span>
+        <span data-editable="vibeLabel4">Desk Setup</span>
+      </button>
+      <button class="filter-pill" data-vibe="Vanilla Beige">
+        <span data-editable-icon="vibeIcon5">&#129371;</span>
+        <span data-editable="vibeLabel5">Vanilla Beige</span>
+      </button>
+      <button class="filter-pill beige-pill" id="vibe-under25-toggle" onclick="toggleVibeUnder25(this)">
+        <span data-editable-icon="vibeIconSteal">&#128142;</span>
+        <span data-editable="vibeLabelSteal">Under $25 Steals</span>
+      </button>
+    </div>
+
+    <!-- Category Tiles -->
+    <div class="cat-grid">
+      <div class="cat-card active" onclick="selectCategory('all', this)">
+        <div data-editable-icon="catIconAll">&#10024;</div>
+        <h3 data-editable="catLabelAll">All Categories</h3>
+      </div>
+      <div class="cat-card" onclick="selectCategory('Home & Decor', this)">
+        <div data-editable-icon="catIcon1">&#127968;</div>
+        <h3 data-editable="catLabel1">Home &amp; Decor</h3>
+      </div>
+      <div class="cat-card" onclick="selectCategory('Beauty', this)">
+        <div data-editable-icon="catIcon2">&#128132;</div>
+        <h3 data-editable="catLabel2">Beauty</h3>
+      </div>
+      <div class="cat-card" onclick="selectCategory('Stationery', this)">
+        <div data-editable-icon="catIcon3">&#128221;</div>
+        <h3 data-editable="catLabel3">Stationery</h3>
+      </div>
+      <div class="cat-card" onclick="selectCategory('Jewelry', this)">
+        <div data-editable-icon="catIcon4">&#128141;</div>
+        <h3 data-editable="catLabel4">Jewelry</h3>
+      </div>
+      <div class="cat-card" onclick="selectCategory('Tech', this)">
+        <div data-editable-icon="catIcon5">&#127911;</div>
+        <h3 data-editable="catLabel5">Tech</h3>
+      </div>
+      <div class="cat-card" onclick="selectCategory('Bags & Accessories', this)">
+        <div data-editable-icon="catIcon6">&#128092;</div>
+        <h3 data-editable="catLabel6">Bags &amp; Accessories</h3>
+      </div>
+    </div>
+
+    <div class="product-grid" id="vibe-grid"></div>
+  </main>
+
+  <!-- Minimal Public Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <a class="geraldine-brand" style="font-size: 2.1rem;" onclick="navigateTo('home')">
+          <span data-editable="footerPart1">femme</span><span class="brand-dot" data-editable="footerDot1">.</span><span data-editable="footerPart2">finds</span><span class="brand-dot" data-editable="footerDot2">.</span><span data-editable="footerPart3">co</span>
+        </a>
+        <p data-editable="footerTagline" style="font-size: 0.85rem; color: var(--muted-taupe); margin-top: 0.25rem;">Ivory Pink &amp; Beige Curated Finds Platform.</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 1.75rem; align-items: center;">
+        <button class="nav-btn" data-editable="footerNav1" onclick="navigateTo('home')">Home</button>
+        <button class="nav-btn" data-editable="footerNav2" onclick="navigateTo('vibe')">Shop My Vibe</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WISHLIST SLIDE-OVER DRAWER -->
+  <div id="wishlist-drawer" class="drawer-backdrop" onclick="if(event.target===this) closeWishlistDrawer()">
+    <div class="drawer-panel">
+      <div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+          <h3 class="serif" style="font-size: 1.65rem; font-weight: 500;" data-editable="wishlistHeading">My Saved Wishlist</h3>
+          <button class="filter-pill" onclick="closeWishlistDrawer()">&#10005;</button>
+        </div>
+        <p style="font-size:0.9rem; color:var(--muted-taupe); margin-bottom:1.25rem;">
+          Saved Items: <strong><span class="wishlist-count">0</span></strong> &bull; Total: <strong>$<span id="wishlist-total">0</span></strong>
+        </p>
+        <div id="wishlist-items-list" style="display:flex; flex-direction:column; gap:0.85rem;"></div>
+      </div>
+      <div style="padding-top:1.25rem; border-top:1px solid var(--hairline-border); display:flex; flex-direction:column; gap:0.55rem;">
+        <button class="btn-rose" style="justify-content:center;" onclick="openDropHintModal()">&#128140; Drop a Hint with Links</button>
+        <button class="btn-blush" style="justify-content:center;" onclick="shareWishlistBoard()">Copy Shareable Wishlist</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: IMAGE BLOCKS & GRID LAYOUT SETTINGS -->
+  <div id="layout-editor-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+        <h3 class="serif" style="font-size: 1.5rem;">Edit Image Blocks &amp; Grid Layout</h3>
+        <button class="filter-pill" onclick="closeModal('layout-editor-modal')">&#10005;</button>
+      </div>
+      <div class="form-field">
+        <label>Hero Image Block Height (px)</label>
+        <input type="number" id="edit-layout-hero-height" min="260" max="700" />
+      </div>
+      <div class="form-field">
+        <label>Hero Image Corner Style</label>
+        <select id="edit-layout-hero-radius">
+          <option value="22px">Soft Editorial Rounded (22px)</option>
+          <option value="180px 180px 22px 22px">Arch Frame</option>
+          <option value="6px">Minimal Crisp Corner (6px)</option>
+          <option value="0px">Sharp Gallery Square (0px)</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label>Product Card Image Block Height (px)</label>
+        <input type="number" id="edit-layout-card-height" min="180" max="450" />
+      </div>
+      <div class="form-field">
+        <label>Card Corner Style</label>
+        <select id="edit-layout-card-radius">
+          <option value="18px">Soft Rounded (18px)</option>
+          <option value="8px">Subtle Rounded (8px)</option>
+          <option value="0px">Sharp Editorial Square (0px)</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label>Product Grid Density (Columns)</label>
+        <select id="edit-layout-grid-width">
+          <option value="340px">2–3 Large Editorial Cards per Row</option>
+          <option value="280px">3–4 Balanced Cards per Row (Default)</option>
+          <option value="230px">4–5 Compact Gallery Cards per Row</option>
+        </select>
+      </div>
+      <button class="btn-rose" style="width:100%; justify-content:center;" onclick="saveLayoutFromModal()">Apply Block &amp; Layout Settings</button>
+    </div>
+  </div>
+
+  <!-- MODAL: EDIT HERO BANNER & BUTTON LINKS -->
+  <div id="hero-editor-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+        <h3 class="serif" style="font-size: 1.5rem;">Edit Hero Banner, Image &amp; Buttons</h3>
+        <button class="filter-pill" onclick="closeModal('hero-editor-modal')">&#10005;</button>
+      </div>
+      <div class="form-field">
+        <label>Top Badge / Kicker</label>
+        <input type="text" id="edit-hero-kicker" />
+      </div>
+      <div class="form-field">
+        <label>Main Headline</label>
+        <input type="text" id="edit-hero-title" />
+      </div>
+      <div class="form-field">
+        <label>Subtitle Paragraph</label>
+        <textarea id="edit-hero-subtitle" rows="3"></textarea>
+      </div>
+      <div class="form-field">
+        <label>Hero Photo URL</label>
+        <input type="url" id="edit-hero-image" />
+      </div>
+      <div class="form-field">
+        <label>Primary Button Text (e.g. Shop by Aesthetics)</label>
+        <input type="text" id="edit-hero-btn1-label" />
+      </div>
+      <div class="form-field">
+        <label>Primary Button Link (enter <code>vibe</code>, <code>home</code>, or any external URL like <code>https://...</code>)</label>
+        <input type="text" id="edit-hero-btn1-link" />
+      </div>
+      <div class="form-field">
+        <label>Secondary Button Text</label>
+        <input type="text" id="edit-hero-btn2-label" />
+      </div>
+      <div class="form-field">
+        <label>Secondary Button Link (<code>home-moodboards</code>, <code>vibe</code>, or external URL)</label>
+        <input type="text" id="edit-hero-btn2-link" />
+      </div>
+      <button class="btn-rose" style="width:100%; justify-content:center;" onclick="saveHeroFromModal()">Save Hero Changes</button>
+    </div>
+  </div>
+
+  <!-- MODAL: EDIT VIBE BANNER -->
+  <div id="vibe-banner-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+        <h3 class="serif" style="font-size: 1.5rem;">Edit Shop My Vibe Banner Block</h3>
+        <button class="filter-pill" onclick="closeModal('vibe-banner-modal')">&#10005;</button>
+      </div>
+      <div class="form-field">
+        <label>Vibe Banner Image URL</label>
+        <input type="url" id="edit-vibe-banner-img" />
+      </div>
+      <div class="form-field">
+        <label>Vibe Page Heading</label>
+        <input type="text" id="edit-vibe-heading" />
+      </div>
+      <div class="form-field">
+        <label>Vibe Page Subtitle</label>
+        <input type="text" id="edit-vibe-subheading" />
+      </div>
+      <button class="btn-rose" style="width:100%; justify-content:center;" onclick="saveVibeBannerFromModal()">Save Vibe Banner</button>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD / EDIT MOODBOARD -->
+  <div id="moodboard-editor-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+        <h3 id="mb-editor-title" class="serif" style="font-size: 1.5rem;">Edit Shoppable Moodboard</h3>
+        <button class="filter-pill" onclick="closeModal('moodboard-editor-modal')">&#10005;</button>
+      </div>
+      <input type="hidden" id="edit-mb-id" />
+      <div class="form-field">
+        <label>Setup / Moodboard Title</label>
+        <input type="text" id="edit-mb-title" />
+      </div>
+      <div class="form-field">
+        <label>Subtitle Description</label>
+        <input type="text" id="edit-mb-subtitle" />
+      </div>
+      <div class="form-field">
+        <label>Setup Photo URL</label>
+        <input type="url" id="edit-mb-image" />
+      </div>
+      <div class="form-field">
+        <label>Pin 1 Linked Product</label>
+        <select id="edit-mb-pin1"></select>
+      </div>
+      <div class="form-field">
+        <label>Pin 2 Linked Product</label>
+        <select id="edit-mb-pin2"></select>
+      </div>
+      <div class="form-field">
+        <label>Pin 3 Linked Product</label>
+        <select id="edit-mb-pin3"></select>
+      </div>
+      <button class="btn-rose" style="width:100%; justify-content:center;" onclick="saveMoodboardFromModal()">Save Moodboard</button>
+    </div>
+  </div>
+
+  <!-- MODAL: DROP A HINT -->
+  <div id="hint-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+        <h3 class="serif" style="font-size: 1.5rem;">&#128140; Drop a Hint</h3>
+        <button class="filter-pill" onclick="closeModal('hint-modal')">&#10005;</button>
+      </div>
+      <div class="form-field">
+        <label for="hint-recipient">Recipient's Name</label>
+        <input type="text" id="hint-recipient" placeholder="e.g., Alex" oninput="updateHintPreview()" />
+      </div>
+      <div class="form-field">
+        <label for="hint-message">Message &amp; Direct Links</label>
+        <textarea id="hint-message" rows="5"></textarea>
+      </div>
+      <button class="btn-rose" style="width:100%; justify-content:center;" onclick="copyHintMessage()">Copy Hint to Clipboard</button>
+    </div>
+  </div>
+
+  <!-- SECRET MODAL: ADMIN LOGIN (Ctrl + Shift + E) -->
+  <div id="admin-login-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+        <h3 class="serif" style="font-size: 1.5rem;">Administrator Access</h3>
+        <button class="filter-pill" onclick="closeModal('admin-login-modal')">&#10005;</button>
+      </div>
+      <p style="color: var(--muted-taupe); font-size: 0.9rem; margin-bottom: 1rem;">Enter an authorized administrator email to edit all text, icons, images, and links.</p>
+      <div class="form-field">
+        <label for="admin-email-input">Administrator Email</label>
+        <input type="email" id="admin-email-input" placeholder="j.m.k.t.org@gmail.com" onkeydown="if(event.key==='Enter') verifyAdminEmail()" />
+      </div>
+      <p id="admin-login-error" class="hidden" style="color: #A93232; font-size: 0.85rem; margin-bottom: 0.75rem;">This email is not on the authorized administrator list.</p>
+      <button class="btn-rose" style="width:100%; justify-content:center;" onclick="verifyAdminEmail()">Unlock Editor Mode</button>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD / EDIT PRODUCT -->
+  <div id="product-editor-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+        <h3 id="editor-modal-title" class="serif" style="font-size: 1.5rem;">Add New Find</h3>
+        <button class="filter-pill" onclick="closeModal('product-editor-modal')">&#10005;</button>
+      </div>
+      <input type="hidden" id="edit-item-id" />
+      <div class="form-field">
+        <label>Card Icon / Badge Emoji</label>
+        <input type="text" id="edit-icon" placeholder="e.g., &#10024; or &#127872;" />
+      </div>
+      <div class="form-field">
+        <label>Product Title</label>
+        <input type="text" id="edit-title" placeholder="e.g., Sage Ceramic Matcha Mug" />
+      </div>
+      <div class="form-field">
+        <label>Price ($ USD)</label>
+        <input type="number" id="edit-price" placeholder="18" />
+      </div>
+      <div class="form-field">
+        <label>Category</label>
+        <select id="edit-category">
+          <option>Home &amp; Decor</option>
+          <option>Beauty</option>
+          <option>Stationery</option>
+          <option>Jewelry</option>
+          <option>Tech</option>
+          <option>Bags &amp; Accessories</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label>Aesthetic / Vibe</label>
+        <select id="edit-vibe">
+          <option>Coquette</option>
+          <option>Sage Green</option>
+          <option>Clean Girl</option>
+          <option>Desk Setup</option>
+          <option>Vanilla Beige</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label>Image URL</label>
+        <input type="url" id="edit-image" placeholder="https://images.unsplash.com/..." />
+      </div>
+      <div class="form-field">
+        <label>Direct Buy / Affiliate Link</label>
+        <input type="url" id="edit-link" placeholder="https://..." />
+      </div>
+      <div class="form-field">
+        <label>Editorial Note</label>
+        <input type="text" id="edit-note" placeholder="Matte glaze with oversized handle..." />
+      </div>
+      <div style="display:flex; gap:0.5rem;">
+        <button class="btn-rose" style="flex:1; justify-content:center;" onclick="saveProductFromModal()">Save Find</button>
+        <button id="delete-product-btn" class="filter-pill hidden" style="color:#A93232;" onclick="deleteCurrentProduct()">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: MANAGE ADMIN EMAILS -->
+  <div id="manage-admins-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+        <h3 class="serif" style="font-size: 1.5rem;">Authorized Admin Emails</h3>
+        <button class="filter-pill" onclick="closeModal('manage-admins-modal')">&#10005;</button>
+      </div>
+      <div id="admin-email-list" style="margin-bottom: 1rem;"></div>
+      <div class="form-field">
+        <label>Add New Admin Email</label>
+        <div style="display:flex; gap:0.5rem;">
+          <input type="email" id="new-admin-email" placeholder="editor@example.com" />
+          <button class="btn-blush" style="padding: 0.5rem 1rem;" onclick="addNewAdminEmail()">Add</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script id="femme-fave-state-script">
+    const DEFAULT_ADMINS = [
+      "enwani2489@gmail.com",
+      "j.m.k.t.org@gmail.com",
+      "admin@femmefave.com"
+    ];
+
+    const DEFAULT_LAYOUT = {
+      heroImgHeight: 440,
+      heroImgRadius: "22px",
+      cardImgHeight: 265,
+      cardRadius: "18px",
+      gridMinWidth: "280px"
+    };
+
+    const DEFAULT_SITE_COPY = {
+      brandPart1: "femme",
+      brandDot1: ".",
+      brandPart2: "finds",
+      brandDot2: ".",
+      brandPart3: "co",
+      navPage1: "Home",
+      navPage2: "Shop My Vibe",
+      heroKicker: "Curated Aesthetics & Daily Drops 2026",
+      heroTitle: "Pretty things worth buying, curated in blush & beige.",
+      heroSubtitle: "femme.finds.co eliminates hours of endless scrolling by pairing cross-category finds by aesthetic, shade, and setup—with instant budget toggles for every price tag.",
+      heroImage: "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1000&q=85",
+      heroBtn1Label: "Shop by Aesthetics",
+      heroBtn1Link: "vibe",
+      heroBtn2Label: "Explore Setups",
+      heroBtn2Link: "home-moodboards",
+      budgetLabelAll: "All Daily Drops",
+      budgetLabel15: "Under $15",
+      budgetLabel25: "Under $25",
+      budgetLabel50: "Under $50",
+      discoverHeading: "Trending & Daily Drops",
+      discoverSubheading: "Click the heart to save pieces to your wishlist, or toggle a budget pill above.",
+      moodboardsHeading: "Shoppable Setups & Moodboards",
+      moodboardsSubheading: "Tap any pulsing pin on a desk, vanity, or gift bundle to inspect individual pieces or save the entire setup.",
+      vibeBannerImg: "https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=1200&q=85",
+      vibeKicker: "Curated Moods, Categories & Steals",
+      vibeHeading: "Shop My Vibe",
+      vibeSubheading: "Match pieces across aesthetic palettes, product categories, and under-$25 steals in one click.",
+      vibeLabelAll: "All Vibes",
+      vibeLabel1: "Coquette & Ribbon",
+      vibeLabel2: "Sage Green",
+      vibeLabel3: "Clean Girl",
+      vibeLabel4: "Desk Setup",
+      vibeLabel5: "Vanilla Beige",
+      vibeLabelSteal: "Under $25 Steals",
+      catLabelAll: "All Categories",
+      catLabel1: "Home & Decor",
+      catLabel2: "Beauty",
+      catLabel3: "Stationery",
+      catLabel4: "Jewelry",
+      catLabel5: "Tech",
+      catLabel6: "Bags & Accessories",
+      wishlistHeading: "My Saved Wishlist",
+      footerPart1: "femme",
+      footerDot1: ".",
+      footerPart2: "finds",
+      footerDot2: ".",
+      footerPart3: "co",
+      footerTagline: "Ivory Pink & Beige Curated Finds Platform.",
+      footerNav1: "Home",
+      footerNav2: "Shop My Vibe"
+    };
+
+    const DEFAULT_ICONS = {
+      headerHeartIcon: "♡",
+      heroKickerIcon: "✨",
+      heroBtn1Icon: "✦",
+      heroBtn2Icon: "♡",
+      budgetIconAll: "✧",
+      vibeKickerIcon: "🌸",
+      vibeIconAll: "✨",
+      vibeIcon1: "🎀",
+      vibeIcon2: "🌿",
+      vibeIcon3: "🧴",
+      vibeIcon4: "💻",
+      vibeIcon5: "🥛",
+      vibeIconSteal: "💎",
+      catIconAll: "✨",
+      catIcon1: "🏠",
+      catIcon2: "💄",
+      catIcon3: "📝",
+      catIcon4: "💍",
+      catIcon5: "🎧",
+      catIcon6: "👜"
+    };
+
+    const DEFAULT_PRODUCTS = [
+      {
+        id: "ff-1",
+        icon: "🍵",
+        title: "Sage-Green Ribbed Ceramic Latte Mug",
+        price: 16,
+        category: "Home & Decor",
+        vibe: "Sage Green",
+        image: "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=800&q=85",
+        link: "https://github.com/enwani2489-GREY/femmefinds.co/wiki",
+        note: "Matte sage stoneware crafted to match your morning matcha and calm desk aesthetic."
+      },
+      {
+        id: "ff-2",
+        icon: "🌸",
+        title: "Matte Sage Acetate Flower Claw Clip",
+        price: 11,
+        category: "Beauty",
+        vibe: "Sage Green",
+        image: "https://images.unsplash.com/photo-1617897903246-719242758050?auto=format&fit=crop&w=800&q=85",
+        link: "https://github.com/enwani2489-GREY/femmefinds.co/security",
+        note: "Non-slip cellulose acetate spring holds thick hair effortlessly without creasing."
+      },
+      {
+        id: "ff-3",
+        icon: "📓",
+        title: "Linen Hardcover Dotted Aesthetic Notebook",
+        price: 14,
+        category: "Stationery",
+        vibe: "Sage Green",
+        image: "https://images.unsplash.com/photo-1531346878377-a5be20888e57?auto=format&fit=crop&w=800&q=85",
+        link: "https://github.com/enwani2489-GREY/femmefinds.co/pulse",
+        note: "120gsm bleed-proof ivory pages bound in woven sage linen with gold spine foil."
+      },
+      {
+        id: "ff-4",
+        icon: "🎀",
+        title: "Satin Ribbon Bow Pearl Drop Earrings",
+        price: 19,
+        category: "Jewelry",
+        vibe: "Coquette",
+        image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=85",
+        link: "https://github.com/enwani2489-GREY/femmefinds.co/settings",
+        note: "Luminous freshwater-style pearl drops finished with a delicate ivory silk bow."
+      },
+      {
+        id: "ff-5",
+        icon: "💄",
+        title: "Peptide Lip Tint & Blush Balm Duo",
+        price: 22,
+        category: "Beauty",
+        vibe: "Clean Girl",
+        image: "https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=800&q=85",
+        link: "https://github.com/enwani2489-GREY/femmefinds.co/settings/access",
+        note: "Dewy rosewater glaze that hydrates all day with zero stickiness."
+      },
+      {
+        id: "ff-6",
+        icon: "⌨️",
+        title: "Vanilla Beige Wireless Mechanical Keyboard",
+        price: 48,
+        category: "Tech",
+        vibe: "Desk Setup",
+        image: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=800&q=85",
+        link: "https://www.amazon.com/s?k=cream+beige+wireless+keyboard",
+        note: "Creamy tactile keys in warm oat beige that transform any workspace."
+      },
+      {
+        id: "ff-7",
+        icon: "👜",
+        title: "Quilted Ivory-Beige Cloud Shoulder Bag",
+        price: 24,
+        category: "Bags & Accessories",
+        vibe: "Vanilla Beige",
+        image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=85",
+        link: "https://github.com/enwani2489-GREY/femmefinds.co/settings/branches",
+        note: "Viral designer lookalike under $25—fits phone, keys, sunglasses, and lip gloss."
+      },
+      {
+        id: "ff-8",
+        icon: "🪞",
+        title: "Sculpted Acrylic & Brass Vanity Tray",
+        price: 18,
+        category: "Home & Decor",
+        vibe: "Coquette",
+        image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=800&q=85",
+        link: "https://github.com/enwani2489-GREY/femmefinds.co/settings/tag_protection",
+        note: "Keeps signature fragrances and daily rings curated on your dresser."
+      },
+      {
+        id: "ff-9",
+        icon: "✨",
+        title: "18k Gold-Plated Herringbone Snake Chain",
+        price: 23,
+        category: "Jewelry",
+        vibe: "Clean Girl",
+        image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=85",
+        link: "https://github.com/enwani2489-GREY/femmefinds.co/settings/hooks",
+        note: "Water-resistant tarnish-free finish that drapes fluidly along the collarbone."
+      },
+      {
+        id: "ff-10",
+        icon: "📎",
+        title: "Blush & Gold Acrylic Desk Organizer Set",
+        price: 15,
+        category: "Stationery",
+        vibe: "Desk Setup",
+        image: "https://images.unsplash.com/photo-1456735190827-d1262f71b8a3?auto=format&fit=crop&w=800&q=85",
+        link: "https://github.com/enwani2489-GREY/femmefinds.co/settings/environments",
+        note: "Minimalist blush-and-gold desk staples that elevate daily planning."
+      },
+      {
+        id: "ff-11",
+        icon: "🎧",
+        title: "Oat Beige Noise-Canceling Retro Headphones",
+        price: 44,
+        category: "Tech",
+        vibe: "Vanilla Beige",
+        image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=85",
+        link: "https://www.amazon.com/s?k=beige+wireless+headphones",
+        note: "40-hour battery life with plush memory-foam ear cushions in warm vanilla beige."
+      },
+      {
+        id: "ff-12",
+        icon: "🩰",
+        title: "Mulberry Silk Scrunchie & Clip Gift Trio",
+        price: 13,
+        category: "Bags & Accessories",
+        vibe: "Coquette",
+        image: "https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=crop&w=800&q=85",
+        link: "https://github.com/enwani2489-GREY/femmefinds.co/settings/codespaces",
+        note: "Under-$15 gift-ready set in champagne, ivory pink, and soft beige."
+      }
+    ];
+
+    const DEFAULT_MOODBOARDS = [
+      {
+        id: "mb-1",
+        title: "The Soft Vanilla Desk Setup",
+        subtitle: "Everything you need for a calm, clutter-free work or study sanctuary.",
+        image: "https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=1000&q=85",
+        pins: [
+          { x: 28, y: 62, productId: "ff-6" },
+          { x: 74, y: 55, productId: "ff-1" },
+          { x: 52, y: 74, productId: "ff-3" }
+        ]
+      },
+      {
+        id: "mb-2",
+        title: "Clean Girl Morning Vanity",
+        subtitle: "Effortless everyday beauty, gold layers, and hair staples in one spot.",
+        image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=1000&q=85",
+        pins: [
+          { x: 35, y: 48, productId: "ff-5" },
+          { x: 64, y: 58, productId: "ff-8" },
+          { x: 50, y: 35, productId: "ff-9" }
+        ]
+      },
+      {
+        id: "mb-3",
+        title: "Coquette Weekend Gift Bundle",
+        subtitle: "A curated under-$60 gift bundle for birthdays, bridesmaids, or best friends.",
+        image: "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=1000&q=85",
+        pins: [
+          { x: 32, y: 52, productId: "ff-4" },
+          { x: 65, y: 45, productId: "ff-7" },
+          { x: 50, y: 68, productId: "ff-12" }
+        ]
+      }
+    ];
+
+    let siteCopy = JSON.parse(localStorage.getItem("ff2_site_copy") || "null") || DEFAULT_SITE_COPY;
+    let siteIcons = JSON.parse(localStorage.getItem("ff2_site_icons") || "null") || DEFAULT_ICONS;
+    let layoutConfig = JSON.parse(localStorage.getItem("ff2_layout") || "null") || DEFAULT_LAYOUT;
+    let products = JSON.parse(localStorage.getItem("ff2_products") || "null") || DEFAULT_PRODUCTS;
+    let moodboards = JSON.parse(localStorage.getItem("ff2_moodboards") || "null") || DEFAULT_MOODBOARDS;
+    let wishlistIds = JSON.parse(localStorage.getItem("ff2_wishlist") || "[]");
+    let adminEmails = JSON.parse(localStorage.getItem("ff2_admins") || "null") || DEFAULT_ADMINS;
+    let currentAdmin = sessionStorage.getItem("ff_current_admin") || null;
+
+    let homeBudgetCeiling = "all";
+    let activeVibe = "all";
+    let activeCategory = "all";
+    let vibeUnder25 = false;
+    let activePins = {};
+
+    // Secret Keyboard Shortcut: Ctrl + Shift + E (or Cmd + Shift + E)
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "e") {
+        e.preventDefault();
+        openAdminLoginModal();
+      }
+    });
+
+    function saveState() {
+      localStorage.setItem("ff2_site_copy", JSON.stringify(siteCopy));
+      localStorage.setItem("ff2_site_icons", JSON.stringify(siteIcons));
+      localStorage.setItem("ff2_layout", JSON.stringify(layoutConfig));
+      localStorage.setItem("ff2_products", JSON.stringify(products));
+      localStorage.setItem("ff2_moodboards", JSON.stringify(moodboards));
+      localStorage.setItem("ff2_wishlist", JSON.stringify(wishlistIds));
+      localStorage.setItem("ff2_admins", JSON.stringify(adminEmails));
+    }
+
+    function applyLayoutConfig() {
+      const root = document.documentElement;
+      root.style.setProperty("--hero-img-height", layoutConfig.heroImgHeight + "px");
+      root.style.setProperty("--hero-img-radius", layoutConfig.heroImgRadius);
+      root.style.setProperty("--card-img-height", layoutConfig.cardImgHeight + "px");
+      root.style.setProperty("--card-radius", layoutConfig.cardRadius);
+      root.style.setProperty("--grid-min-width", layoutConfig.gridMinWidth);
+    }
+
+    function openLayoutEditorModal() {
+      document.getElementById("edit-layout-hero-height").value = layoutConfig.heroImgHeight;
+      document.getElementById("edit-layout-hero-radius").value = layoutConfig.heroImgRadius;
+      document.getElementById("edit-layout-card-height").value = layoutConfig.cardImgHeight;
+      document.getElementById("edit-layout-card-radius").value = layoutConfig.cardRadius;
+      document.getElementById("edit-layout-grid-width").value = layoutConfig.gridMinWidth;
+      document.getElementById("layout-editor-modal").classList.add("open");
+    }
+
+    function saveLayoutFromModal() {
+      if (!currentAdmin) return;
+      layoutConfig = {
+        heroImgHeight: Number(document.getElementById("edit-layout-hero-height").value) || 440,
+        heroImgRadius: document.getElementById("edit-layout-hero-radius").value,
+        cardImgHeight: Number(document.getElementById("edit-layout-card-height").value) || 265,
+        cardRadius: document.getElementById("edit-layout-card-radius").value,
+        gridMinWidth: document.getElementById("edit-layout-grid-width").value
+      };
+      saveState();
+      applyLayoutConfig();
+      closeModal("layout-editor-modal");
+    }
+
+    function applySiteCopyAndIcons() {
+      document.querySelectorAll("[data-editable]").forEach(el => {
+        const key = el.getAttribute("data-editable");
+        if (siteCopy[key] !== undefined) {
+          el.textContent = siteCopy[key];
+        }
+      });
+      document.querySelectorAll("[data-editable-icon]").forEach(el => {
+        const key = el.getAttribute("data-editable-icon");
+        if (siteIcons[key] !== undefined) {
+          el.textContent = siteIcons[key];
+        }
+      });
+      document.getElementById("hero-image-display").src = siteCopy.heroImage;
+      document.getElementById("vibe-banner-img").src = siteCopy.vibeBannerImg;
+
+      const b1 = document.getElementById("hero-primary-btn");
+      const b2 = document.getElementById("hero-secondary-btn");
+      b1.href = siteCopy.heroBtn1Link.startsWith("http") ? siteCopy.heroBtn1Link : "#" + siteCopy.heroBtn1Link;
+      b2.href = siteCopy.heroBtn2Link.startsWith("http") ? siteCopy.heroBtn2Link : "#" + siteCopy.heroBtn2Link;
+    }
+
+    function handleHeroBtnClick(e, which) {
+      if (currentAdmin && e.target.hasAttribute("data-editable")) {
+        e.preventDefault();
+        return;
+      }
+      const target = which === "primary" ? siteCopy.heroBtn1Link : siteCopy.heroBtn2Link;
+      if (target.startsWith("http")) {
+        e.preventDefault();
+        window.open(target, "_blank", "noopener,noreferrer");
+      } else if (target === "vibe") {
+        e.preventDefault();
+        navigateTo("vibe");
+      } else if (target.startsWith("home-")) {
+        e.preventDefault();
+        navigateTo("home");
+        setTimeout(() => document.getElementById(target)?.scrollIntoView({ behavior: "smooth" }), 60);
+      } else {
+        e.preventDefault();
+        navigateTo("home");
+      }
+    }
+
+    function bindInlineEditableElements() {
+      document.querySelectorAll("[data-editable]").forEach(el => {
+        el.contentEditable = currentAdmin ? "true" : "false";
+        el.onblur = () => {
+          if (!currentAdmin) return;
+          const key = el.getAttribute("data-editable");
+          siteCopy[key] = el.textContent.trim();
+          saveState();
+        };
+      });
+      document.querySelectorAll("[data-editable-icon]").forEach(el => {
+        el.contentEditable = currentAdmin ? "true" : "false";
+        el.onblur = () => {
+          if (!currentAdmin) return;
+          const key = el.getAttribute("data-editable-icon");
+          siteIcons[key] = el.textContent.trim();
+          saveState();
+        };
+      });
+    }
+
+    function openHeroEditorModal() {
+      document.getElementById("edit-hero-kicker").value = siteCopy.heroKicker;
+      document.getElementById("edit-hero-title").value = siteCopy.heroTitle;
+      document.getElementById("edit-hero-subtitle").value = siteCopy.heroSubtitle;
+      document.getElementById("edit-hero-image").value = siteCopy.heroImage;
+      document.getElementById("edit-hero-btn1-label").value = siteCopy.heroBtn1Label;
+      document.getElementById("edit-hero-btn1-link").value = siteCopy.heroBtn1Link;
+      document.getElementById("edit-hero-btn2-label").value = siteCopy.heroBtn2Label;
+      document.getElementById("edit-hero-btn2-link").value = siteCopy.heroBtn2Link;
+      document.getElementById("hero-editor-modal").classList.add("open");
+    }
+
+    function saveHeroFromModal() {
+      if (!currentAdmin) return;
+      siteCopy.heroKicker = document.getElementById("edit-hero-kicker").value.trim() || siteCopy.heroKicker;
+      siteCopy.heroTitle = document.getElementById("edit-hero-title").value.trim() || siteCopy.heroTitle;
+      siteCopy.heroSubtitle = document.getElementById("edit-hero-subtitle").value.trim() || siteCopy.heroSubtitle;
+      siteCopy.heroImage = document.getElementById("edit-hero-image").value.trim() || siteCopy.heroImage;
+      siteCopy.heroBtn1Label = document.getElementById("edit-hero-btn1-label").value.trim() || siteCopy.heroBtn1Label;
+      siteCopy.heroBtn1Link = document.getElementById("edit-hero-btn1-link").value.trim() || siteCopy.heroBtn1Link;
+      siteCopy.heroBtn2Label = document.getElementById("edit-hero-btn2-label").value.trim() || siteCopy.heroBtn2Label;
+      siteCopy.heroBtn2Link = document.getElementById("edit-hero-btn2-link").value.trim() || siteCopy.heroBtn2Link;
+      saveState();
+      applySiteCopyAndIcons();
+      closeModal("hero-editor-modal");
+    }
+
+    function openVibeBannerModal() {
+      document.getElementById("edit-vibe-banner-img").value = siteCopy.vibeBannerImg;
+      document.getElementById("edit-vibe-heading").value = siteCopy.vibeHeading;
+      document.getElementById("edit-vibe-subheading").value = siteCopy.vibeSubheading;
+      document.getElementById("vibe-banner-modal").classList.add("open");
+    }
+
+    function saveVibeBannerFromModal() {
+      if (!currentAdmin) return;
+      siteCopy.vibeBannerImg = document.getElementById("edit-vibe-banner-img").value.trim() || siteCopy.vibeBannerImg;
+      siteCopy.vibeHeading = document.getElementById("edit-vibe-heading").value.trim() || siteCopy.vibeHeading;
+      siteCopy.vibeSubheading = document.getElementById("edit-vibe-subheading").value.trim() || siteCopy.vibeSubheading;
+      saveState();
+      applySiteCopyAndIcons();
+      closeModal("vibe-banner-modal");
+    }
+
+    function navigateTo(pageId) {
+      document.querySelectorAll(".page-view").forEach(p => p.classList.remove("active"));
+      const target = document.getElementById("page-" + pageId);
+      if (target) target.classList.add("active");
+
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-page") === pageId);
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      renderAll();
+    }
+
+    function renderProductCard(item, index) {
+      const isSaved = wishlistIds.includes(item.id);
+      const delay = (index % 8) * 0.05;
+      const adminEditBtn = currentAdmin
+        ? `<button class="hint-btn" style="background: var(--ink-charcoal); color: #fff;" onclick="openEditProductModal('${item.id}')">&#9998; Edit</button>`
+        : "";
+      const adminImgChip = currentAdmin
+        ? `<button class="floating-edit-chip" onclick="openEditProductModal('${item.id}')">&#9998; Edit Image &amp; Icon</button>`
+        : "";
+
+      return `
+        <article class="product-card" style="animation-delay: ${delay}s">
+          <div class="card-img-wrap">
+            <button class="card-heart ${isSaved ? "saved" : ""}" onclick="toggleWishlist('${item.id}')" title="Save to Wishlist">
+              ${isSaved ? "&#9829;" : "&#9825;"}
+            </button>
+            <img src="${item.image}" alt="${item.title}" loading="lazy" />
+            ${adminImgChip}
+          </div>
+          <div class="card-body">
+            <div>
+              <div class="card-meta-row">
+                <span class="card-cat-label"><span>${item.icon || "✨"}</span> ${item.vibe} &bull; ${item.category}</span>
+                <span class="card-price-label">$${item.price}</span>
+              </div>
+              <h3 class="card-title">${item.title}</h3>
+              <p class="card-desc">${item.note}</p>
+            </div>
+            <div class="card-btn-row">
+              <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="shop-btn">Shop Find &rarr;</a>
+              <button class="hint-btn" onclick="openDropHintModal('${item.id}')">Hint</button>
+              ${adminEditBtn}
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function setHomeBudget(ceiling, btn) {
+      homeBudgetCeiling = ceiling;
+      document.querySelectorAll("#page-home .beige-pill").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderHomeGrid();
+    }
+
+    function renderHomeGrid() {
+      const grid = document.getElementById("home-grid");
+      const q = (document.getElementById("home-search")?.value || "").toLowerCase();
+      const list = products.filter(p => {
+        const matchPrice = homeBudgetCeiling === "all" || p.price <= Number(homeBudgetCeiling);
+        const matchSearch = !q || p.title.toLowerCase().includes(q) || p.note.toLowerCase().includes(q) || p.vibe.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+        return matchPrice && matchSearch;
+      });
+      grid.innerHTML = list.map((p, i) => renderProductCard(p, i)).join("");
+    }
+
+    function selectMoodboardPin(boardId, productId) {
+      activePins[boardId] = productId;
+      renderMoodboards();
+    }
+
+    function saveEntireMoodboard(boardId) {
+      const board = moodboards.find(b => b.id === boardId);
+      if (!board) return;
+      board.pins.forEach(pin => {
+        if (!wishlistIds.includes(pin.productId)) {
+          wishlistIds.push(pin.productId);
+        }
+      });
+      saveState();
+      updateWishlistBadges();
+      openWishlistDrawer();
+    }
+
+    function renderMoodboards() {
+      const container = document.getElementById("moodboards-container");
+      container.innerHTML = moodboards.map(board => {
+        const selectedProdId = activePins[board.id] || board.pins[0].productId;
+        const selectedItem = products.find(p => p.id === selectedProdId) || products[0];
+        const totalSetupPrice = board.pins.reduce((sum, pin) => {
+          const item = products.find(p => p.id === pin.productId);
+          return sum + (item ? item.price : 0);
+        }, 0);
+
+        const pinsHTML = board.pins.map((pin, idx) => {
+          const isActive = pin.productId === selectedItem.id;
+          return `<button class="hotspot-pin ${isActive ? "active" : ""}" style="left:${pin.x}%; top:${pin.y}%;" onclick="selectMoodboardPin('${board.id}', '${pin.productId}')">${idx + 1}</button>`;
+        }).join("");
+
+        const adminMbBtn = currentAdmin
+          ? `<button class="floating-edit-chip" style="top:1rem; bottom:auto;" onclick="openEditMoodboardModal('${board.id}')">&#9998; Edit Image Block &amp; Pins</button>`
+          : "";
+
+        return `
+          <div class="moodboard-card">
+            <div class="moodboard-stage">
+              <img src="${board.image}" alt="${board.title}" />
+              ${adminMbBtn}
+              ${pinsHTML}
+              <div class="pin-card-overlay">
+                <div>
+                  <div style="font-size:0.72rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--rose-primary); font-weight:600;">Pinned Item &bull; $${selectedItem.price}</div>
+                  <strong class="serif" style="font-size:1.1rem;">${selectedItem.title}</strong>
+                </div>
+                <a href="${selectedItem.link}" target="_blank" rel="noopener noreferrer" class="shop-btn" style="flex:0 0 auto; padding:0.45rem 0.95rem;">Shop &rarr;</a>
+              </div>
+            </div>
+            <div style="padding: 1.4rem;">
+              <h3 class="serif" style="font-size:1.45rem; font-weight:500; margin-bottom:0.35rem;">${board.title}</h3>
+              <p style="color:var(--muted-taupe); font-size:0.9rem; margin-bottom:1.1rem;">${board.subtitle}</p>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+                <span style="font-weight:600; font-size:0.92rem;">Complete Setup: $${totalSetupPrice}</span>
+                <button class="btn-blush" style="padding:0.5rem 1.1rem; font-size:0.84rem;" onclick="saveEntireMoodboard('${board.id}')">&#9825; Save Entire Setup</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function populateMoodboardProductSelects() {
+      const options = products.map(p => `<option value="${p.id}">${p.title} ($${p.price})</option>`).join("");
+      ["edit-mb-pin1", "edit-mb-pin2", "edit-mb-pin3"].forEach(selId => {
+        document.getElementById(selId).innerHTML = options;
+      });
+    }
+
+    function openAddMoodboardModal() {
+      populateMoodboardProductSelects();
+      document.getElementById("mb-editor-title").textContent = "Add New Shoppable Moodboard";
+      document.getElementById("edit-mb-id").value = "";
+      document.getElementById("edit-mb-title").value = "";
+      document.getElementById("edit-mb-subtitle").value = "";
+      document.getElementById("edit-mb-image").value = "https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=1000&q=85";
+      document.getElementById("moodboard-editor-modal").classList.add("open");
+    }
+
+    function openEditMoodboardModal(mbId) {
+      const board = moodboards.find(b => b.id === mbId);
+      if (!board) return;
+      populateMoodboardProductSelects();
+      document.getElementById("mb-editor-title").textContent = "Edit Shoppable Moodboard";
+      document.getElementById("edit-mb-id").value = board.id;
+      document.getElementById("edit-mb-title").value = board.title;
+      document.getElementById("edit-mb-subtitle").value = board.subtitle;
+      document.getElementById("edit-mb-image").value = board.image;
+      document.getElementById("edit-mb-pin1").value = board.pins[0]?.productId || products[0].id;
+      document.getElementById("edit-mb-pin2").value = board.pins[1]?.productId || products[1].id;
+      document.getElementById("edit-mb-pin3").value = board.pins[2]?.productId || products[2].id;
+      document.getElementById("moodboard-editor-modal").classList.add("open");
+    }
+
+    function saveMoodboardFromModal() {
+      if (!currentAdmin) return;
+      const id = document.getElementById("edit-mb-id").value;
+      const updated = {
+        id: id || "mb-" + Date.now(),
+        title: document.getElementById("edit-mb-title").value.trim() || "New Curated Setup",
+        subtitle: document.getElementById("edit-mb-subtitle").value.trim() || "Shop the complete look below.",
+        image: document.getElementById("edit-mb-image").value.trim() || "https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=1000&q=85",
+        pins: [
+          { x: 28, y: 55, productId: document.getElementById("edit-mb-pin1").value },
+          { x: 68, y: 48, productId: document.getElementById("edit-mb-pin2").value },
+          { x: 50, y: 70, productId: document.getElementById("edit-mb-pin3").value }
+        ]
+      };
+      if (id) {
+        moodboards = moodboards.map(b => (b.id === id ? updated : b));
+      } else {
+        moodboards.unshift(updated);
+      }
+      saveState();
+      closeModal("moodboard-editor-modal");
+      renderMoodboards();
+    }
+
+    function toggleVibeUnder25(btn) {
+      vibeUnder25 = !vibeUnder25;
+      btn.classList.toggle("active", vibeUnder25);
+      renderVibeGrid();
+    }
+
+    function selectCategory(cat, tile) {
+      activeCategory = cat;
+      document.querySelectorAll(".cat-card").forEach(t => t.classList.remove("active"));
+      tile.classList.add("active");
+      renderVibeGrid();
+    }
+
+    function renderVibeGrid() {
+      const grid = document.getElementById("vibe-grid");
+      const filtered = products.filter(p => {
+        const matchVibe = activeVibe === "all" || p.vibe === activeVibe;
+        const matchCat = activeCategory === "all" || p.category === activeCategory;
+        const matchPrice = !vibeUnder25 || p.price <= 25;
+        return matchVibe && matchCat && matchPrice;
+      });
+      grid.innerHTML = filtered.length
+        ? filtered.map((p, i) => renderProductCard(p, i)).join("")
+        : `<p style="grid-column:1/-1; text-align:center; padding:2rem; color: var(--muted-taupe);">No items match that combination yet—try selecting All Categories or turning off Under $25 Steals.</p>`;
+    }
+
+    function toggleWishlist(id) {
+      if (wishlistIds.includes(id)) {
+        wishlistIds = wishlistIds.filter(item => item !== id);
+      } else {
+        wishlistIds.push(id);
+      }
+      saveState();
+      updateWishlistBadges();
+      renderAll();
+    }
+
+    function updateWishlistBadges() {
+      document.querySelectorAll(".wishlist-count").forEach(el => {
+        el.textContent = wishlistIds.length;
+      });
+    }
+
+    function openWishlistDrawer() {
+      renderWishlistDrawer();
+      document.getElementById("wishlist-drawer").classList.add("open");
+    }
+
+    function closeWishlistDrawer() {
+      document.getElementById("wishlist-drawer").classList.remove("open");
+    }
+
+    function renderWishlistDrawer() {
+      const list = document.getElementById("wishlist-items-list");
+      const savedItems = products.filter(p => wishlistIds.includes(p.id));
+      const total = savedItems.reduce((sum, item) => sum + item.price, 0);
+      document.getElementById("wishlist-total").textContent = total;
+
+      if (!savedItems.length) {
+        list.innerHTML = `<p style="color:var(--muted-taupe); font-size:0.92rem; padding:1.5rem 0;">Your wishlist is empty. Tap the heart icon on any piece while browsing to save it here.</p>`;
+      } else {
+        list.innerHTML = savedItems.map(item => `
+          <div style="display:flex; gap:0.85rem; align-items:center; background:var(--surface-white); border:1px solid var(--hairline-border); border-radius:14px; padding:0.75rem;">
+            <img src="${item.image}" alt="${item.title}" style="width:62px; height:62px; object-fit:cover; border-radius:10px;" />
+            <div style="flex:1;">
+              <strong class="serif" style="font-size:1.05rem; display:block;">${item.title}</strong>
+              <span style="font-size:0.85rem; color:var(--rose-primary); font-weight:600;">$${item.price}</span>
+            </div>
+            <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="shop-btn" style="flex:0 0 auto; padding:0.4rem 0.85rem;">Buy</a>
+            <button class="filter-pill" style="padding:0.35rem 0.65rem;" onclick="toggleWishlist('${item.id}')">&#10005;</button>
+          </div>
+        `).join("");
+      }
+    }
+
+    function shareWishlistBoard() {
+      const savedItems = products.filter(p => wishlistIds.includes(p.id));
+      if (!savedItems.length) {
+        alert("Save at least one item to your wishlist first!");
+        return;
+      }
+      const summary = "My femme.finds.co Wishlist:\n" + savedItems.map(i => `• ${i.title} ($${i.price}) — ${i.link}`).join("\n");
+      navigator.clipboard?.writeText(summary);
+      alert("Copied your shareable femme.finds.co wishlist & links to clipboard!");
+    }
+
+    let singleHintItem = null;
+    function openDropHintModal(itemId) {
+      singleHintItem = itemId ? products.find(p => p.id === itemId) : null;
+      document.getElementById("hint-modal").classList.add("open");
+      updateHintPreview();
+    }
+
+    function updateHintPreview() {
+      const name = document.getElementById("hint-recipient").value.trim() || "Hey";
+      const box = document.getElementById("hint-message");
+      if (singleHintItem) {
+        box.value = `${name}, I saw this on femme.finds.co and thought of you (just in case you needed a gift idea!):\n\n✨ ${singleHintItem.title} — $${singleHintItem.price}\n🔗 ${singleHintItem.link}`;
+      } else {
+        const savedItems = products.filter(p => wishlistIds.includes(p.id));
+        const listText = savedItems.length
+          ? savedItems.map(i => `• ${i.title} ($${i.price}): ${i.link}`).join("\n")
+          : "• Sage-Green Ribbed Ceramic Latte Mug ($16)";
+        box.value = `${name}, dropping a tiny hint with a few things I've been loving on femme.finds.co:\n\n${listText}`;
+      }
+    }
+
+    function copyHintMessage() {
+      const text = document.getElementById("hint-message").value;
+      navigator.clipboard?.writeText(text);
+      closeModal("hint-modal");
+      alert("Hint message copied! Paste it into WhatsApp, iMessage, or Instagram DM.");
+    }
+
+    function openAdminLoginModal() {
+      document.getElementById("admin-login-error").classList.add("hidden");
+      document.getElementById("admin-login-modal").classList.add("open");
+      setTimeout(() => document.getElementById("admin-email-input").focus(), 50);
+    }
+
+    function verifyAdminEmail() {
+      const email = document.getElementById("admin-email-input").value.trim().toLowerCase();
+      if (adminEmails.map(e => e.toLowerCase()).includes(email)) {
+        currentAdmin = email;
+        sessionStorage.setItem("ff_current_admin", email);
+        closeModal("admin-login-modal");
+        syncAdminUI();
+        renderAll();
+      } else {
+        document.getElementById("admin-login-error").classList.remove("hidden");
+      }
+    }
+
+    function logoutAdmin() {
+      currentAdmin = null;
+      sessionStorage.removeItem("ff_current_admin");
+      syncAdminUI();
+      renderAll();
+    }
+
+    function syncAdminUI() {
+      const bar = document.getElementById("admin-toolbar");
+      const heroChip = document.getElementById("hero-img-edit-chip");
+      const vibeChip = document.getElementById("vibe-banner-edit-chip");
+      if (currentAdmin) {
+        document.body.classList.add("admin-active");
+        bar.classList.remove("hidden");
+        heroChip.classList.remove("hidden");
+        vibeChip.classList.remove("hidden");
+        document.getElementById("active-admin-email").textContent = currentAdmin;
+      } else {
+        document.body.classList.remove("admin-active");
+        bar.classList.add("hidden");
+        heroChip.classList.add("hidden");
+        vibeChip.classList.add("hidden");
+      }
+      bindInlineEditableElements();
+    }
+
+    function openAddProductModal() {
+      document.getElementById("editor-modal-title").textContent = "Add New Find";
+      document.getElementById("edit-item-id").value = "";
+      document.getElementById("edit-icon").value = "✨";
+      document.getElementById("edit-title").value = "";
+      document.getElementById("edit-price").value = "";
+      document.getElementById("edit-image").value = "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=800&q=85";
+      document.getElementById("edit-link").value = "";
+      document.getElementById("edit-note").value = "";
+      document.getElementById("delete-product-btn").classList.add("hidden");
+      document.getElementById("product-editor-modal").classList.add("open");
+    }
+
+    function openEditProductModal(id) {
+      const item = products.find(p => p.id === id);
+      if (!item) return;
+      document.getElementById("editor-modal-title").textContent = "Edit Image Block, Icon, Details & Link";
+      document.getElementById("edit-item-id").value = item.id;
+      document.getElementById("edit-icon").value = item.icon || "✨";
+      document.getElementById("edit-title").value = item.title;
+      document.getElementById("edit-price").value = item.price;
+      document.getElementById("edit-category").value = item.category;
+      document.getElementById("edit-vibe").value = item.vibe;
+      document.getElementById("edit-image").value = item.image;
+      document.getElementById("edit-link").value = item.link;
+      document.getElementById("edit-note").value = item.note;
+      document.getElementById("delete-product-btn").classList.remove("hidden");
+      document.getElementById("product-editor-modal").classList.add("open");
+    }
+
+    function deleteCurrentProduct() {
+      const id = document.getElementById("edit-item-id").value;
+      if (!id || !currentAdmin) return;
+      products = products.filter(p => p.id !== id);
+      saveState();
+      closeModal("product-editor-modal");
+      renderAll();
+    }
+
+    function saveProductFromModal() {
+      if (!currentAdmin) return;
+      const id = document.getElementById("edit-item-id").value;
+      const updated = {
+        id: id || "ff-" + Date.now(),
+        icon: document.getElementById("edit-icon").value.trim() || "✨",
+        title: document.getElementById("edit-title").value.trim() || "Untitled Find",
+        price: Number(document.getElementById("edit-price").value) || 20,
+        category: document.getElementById("edit-category").value,
+        vibe: document.getElementById("edit-vibe").value,
+        image: document.getElementById("edit-image").value.trim() || "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=800&q=85",
+        link: document.getElementById("edit-link").value.trim() || "https://amazon.com",
+        note: document.getElementById("edit-note").value.trim() || "Editor-approved aesthetic pick."
+      };
+
+      if (id) {
+        products = products.map(p => (p.id === id ? updated : p));
+      } else {
+        products.unshift(updated);
+      }
+
+      saveState();
+      closeModal("product-editor-modal");
+      renderAll();
+    }
+
+    function openManageAdminsModal() {
+      renderAdminEmailList();
+      document.getElementById("manage-admins-modal").classList.add("open");
+    }
+
+    function renderAdminEmailList() {
+      const list = document.getElementById("admin-email-list");
+      list.innerHTML = adminEmails.map(email => `
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:0.5rem 0.85rem; background:var(--surface-white); border:1px solid var(--hairline-border); border-radius:10px; margin-bottom:0.45rem; font-size:0.9rem;">
+          <span>${email}</span>
+          ${adminEmails.length > 1 ? `<button class="filter-pill" style="padding:0.2rem 0.6rem; font-size:0.78rem;" onclick="removeAdminEmail('${email}')">Remove</button>` : ""}
+        </div>
+      `).join("");
+    }
+
+    function addNewAdminEmail() {
+      const input = document.getElementById("new-admin-email");
+      const val = input.value.trim().toLowerCase();
+      if (val && val.includes("@") && !adminEmails.includes(val)) {
+        adminEmails.push(val);
+        saveState();
+        input.value = "";
+        renderAdminEmailList();
+      }
+    }
+
+    function removeAdminEmail(email) {
+      adminEmails = adminEmails.filter(e => e !== email);
+      saveState();
+      renderAdminEmailList();
+    }
+
+    function exportUpdatedHTML() {
+      const clonedDoc = document.documentElement.cloneNode(true);
+      clonedDoc.querySelector("body").classList.remove("admin-active");
+      clonedDoc.querySelector("#admin-toolbar").classList.add("hidden");
+      clonedDoc.querySelector("#hero-img-edit-chip").classList.add("hidden");
+      clonedDoc.querySelector("#vibe-banner-edit-chip").classList.add("hidden");
+      clonedDoc.querySelectorAll("[data-editable], [data-editable-icon]").forEach(el => el.removeAttribute("contenteditable"));
+      clonedDoc.querySelectorAll(".modal-backdrop, .drawer-backdrop").forEach(m => m.classList.remove("open"));
+
+      const scriptEl = clonedDoc.querySelector("#femme-fave-state-script");
+      if (scriptEl) {
+        let code = scriptEl.textContent;
+        code = code.replace(/const DEFAULT_ADMINS = \[[\s\S]*?\];/, `const DEFAULT_ADMINS = ${JSON.stringify(adminEmails, null, 2)};`);
+        code = code.replace(/const DEFAULT_LAYOUT = \{[\s\S]*?\};/, `const DEFAULT_LAYOUT = ${JSON.stringify(layoutConfig, null, 2)};`);
+        code = code.replace(/const DEFAULT_SITE_COPY = \{[\s\S]*?\};/, `const DEFAULT_SITE_COPY = ${JSON.stringify(siteCopy, null, 2)};`);
+        code = code.replace(/const DEFAULT_ICONS = \{[\s\S]*?\};/, `const DEFAULT_ICONS = ${JSON.stringify(siteIcons, null, 2)};`);
+        code = code.replace(/const DEFAULT_PRODUCTS = \[[\s\S]*?\];/, `const DEFAULT_PRODUCTS = ${JSON.stringify(products, null, 2)};`);
+        code = code.replace(/const DEFAULT_MOODBOARDS = \[[\s\S]*?\];/, `const DEFAULT_MOODBOARDS = ${JSON.stringify(moodboards, null, 2)};`);
+        scriptEl.textContent = code;
+      }
+
+      const blob = new Blob(["<!DOCTYPE html>\n" + clonedDoc.outerHTML], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "index.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function renderAll() {
+      applyLayoutConfig();
+      applySiteCopyAndIcons();
+      renderHomeGrid();
+      renderMoodboards();
+      renderVibeGrid();
+      renderWishlistDrawer();
+      bindInlineEditableElements();
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      updateWishlistBadges();
+      syncAdminUI();
+      renderAll();
+
+      document.querySelectorAll("#vibe-pills .filter-pill[data-vibe]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#vibe-pills .filter-pill[data-vibe]").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeVibe = btn.getAttribute("data-vibe");
+          renderVibeGrid();
+        });
+      });
+    });
+  </script>
+</body>
+</html>
